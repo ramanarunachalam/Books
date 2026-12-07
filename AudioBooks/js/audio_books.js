@@ -76,7 +76,7 @@ async function fetch_url(url) {
 }
 
 function get_bs_modal(id) {
-    return new bootstrap.Modal(document.getElementById(id));
+    return bootstrap.Modal.getOrCreateInstance(document.getElementById(id));
 }
 
 function plain_get_html_text(id) {
@@ -147,7 +147,8 @@ function onYouTubeIframeAPIReady() {
     window.yt_player = new YT.Player('FRAME_PLAYER', {
         events: {
           'onReady': onPlayerReady,
-          'onStateChange': onPlayerStateChange
+          'onStateChange': onPlayerStateChange,
+          'onError': onPlayerError
         }
     });
 }
@@ -166,6 +167,12 @@ function onPlayerStateChange(event) {
     if (player_status === 0) play_next();
     // console.log(`Player Status ${player_status} last: ${last_player_status}`);
     last_player_status = player_status;
+}
+
+function onPlayerError(event) {
+    // Error codes: 2 (invalid ID), 5 (HTML5 error), 100 (not found/private), 101 & 150 (embed disabled by owner)
+    console.log('YouTube Player Error:', event.data, '- skipping to next song');
+    play_next();
 }
 
 function youtube_player_init() {
@@ -1088,6 +1095,13 @@ function collection_init(collection, default_video) {
     sessionStorage.clear();
     window.addEventListener('storage', on_storage_event, false);
     window.addEventListener('popstate', handle_popstate);
+
+    document.getElementById('DIALOG_BOX').addEventListener('hidden.bs.modal', function () {
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        document.body.classList.remove('modal-open');
+        document.body.style.removeProperty('overflow');
+        document.body.style.removeProperty('padding-right');
+    });
 
     document.addEventListener('DOMContentLoaded', function() {
         if (document.readyState === "interactive" || document.readyState === "complete" ) {
