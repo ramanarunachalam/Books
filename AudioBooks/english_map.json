@@ -784,7 +784,6 @@
             "1073": "Idhu Enna Periya Vishayam",
             "1074": "Moongil",
             "1075": "Anbukku Nanri",
-            "1076": "Summa Irukkira Samiyar",
             "1077": "Velai Koduthavan",
             "1078": "Abhayam",
             "1079": "Engo Yaro Yarukkagavo",
@@ -2252,7 +2251,6 @@
             "3531": "Sinna Manidargal",
             "3532": "Uravukku Appal",
             "3533": "Arai Mani Neram",
-            "3534": "Kalyanagirushnan",
             "3535": "Kutram Parkkil",
             "3536": "Marumagall",
             "3537": "Nalla Pambu Tirppu",
@@ -2809,7 +2807,9 @@
             "4196": "Avaravar Padu",
             "4197": "Iruga Mudiya Kadavugal",
             "4198": "Nerthikadan",
-            "4199": "Avar Peyar Mukiyamillai"
+            "4199": "Avar Peyar Mukiyamillai",
+            "4200": "Sulochana",
+            "4201": "Valarppu Magal"
         }
     },
     "map": {
