@@ -899,8 +899,13 @@ function get_youtube_video_info(id) {
 
 function load_nav_data(category, element) {
     const menuEl = document.getElementById('MENU');
-    if (menuEl && category !== 'about') {
-        menuEl.style.display = 'block';
+    if (menuEl) {
+        if (category === 'about' && window.innerWidth < 992) {
+            menuEl.style.display = 'none';
+            document.getElementById('CONTENT')?.scrollIntoView({ behavior: 'smooth' });
+        } else if (category !== 'about') {
+            menuEl.style.display = 'block';
+        }
     }
     if (category !== 'about') window.NAV_CATEGORY = category;
     if (element !== undefined && category !== 'about') {
