@@ -572,7 +572,6 @@
             "534": "Gurudatsanai",
             "535": "Madippu Migunda Malar",
             "539": "Mudalil Iravu Varum",
-            "540": "Mudiyada Kadai",
             "542": "Munramavan",
             "545": "Nilai",
             "546": "Nizhalkal",
@@ -2809,7 +2808,9 @@
             "4198": "Nerthikadan",
             "4199": "Avar Peyar Mukiyamillai",
             "4200": "Sulochana",
-            "4201": "Valarppu Magal"
+            "4201": "Valarppu Magal",
+            "4202": "Amai Samugamum Umai Muyalkalum",
+            "4203": "Mudiyada Kadai"
         }
     },
     "map": {
@@ -2902,7 +2903,11 @@
             "Filter": "Filter",
             "Route": "Route",
             "Origin": "Origin",
-            "Destination": "Destination"
+            "Destination": "Destination",
+            "Quick Index": "Quick Index",
+            "Filter list": "Filter list",
+            "Load Previous": "Load Previous",
+            "Load More": "Load More"
         },
         "website": {
             "madurai mi.nthoguppu": "madurai minthoguppu",
