@@ -293,12 +293,13 @@
                 <div id="FOLDER_INDEX_LIST" class="p-2 border rounded" style="max-height: 200px; overflow-y: auto;">
                   {{#folders}}
                   <a id="INDEX_PILL_{{IDX}}"
-                     href="javascript:jump_to_folder({{IDX}});"
-                     data-name="{{CLEAN_NAME}}"
-                     class="badge rounded-pill text-decoration-none border TEXT_COLOR m-1 px-2 py-1"
-                     style="font-size: 0.82rem; font-weight: 500;">
-                    {{HN}} <span class="NUM_COLOR">({{HC}})</span>
-                  </a>
+                      href="javascript:void(0);"
+                      onclick="jump_to_folder({{IDX}});"
+                      data-name="{{CLEAN_NAME}}"
+                      class="badge rounded-pill text-decoration-none border TEXT_COLOR m-1 px-2 py-1"
+                      style="font-size: 0.82rem; font-weight: 500;">
+                     {{HN}} <span class="NUM_COLOR">({{HC}})</span>
+                   </a>
                   {{/folders}}
                 </div>
               </div>

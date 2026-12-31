@@ -1,9 +1,4 @@
 const LG_BREAKPOINT  = 992;
-const LANG_PARAMS    = [ 'Tamil', 'தமிழ்' ];
-
-const HISTORY_TITLE  = SITE_CONFIG.historyTitle;
-
-const SEARCH_TOOLTIP = SITE_CONFIG.searchTooltip;
 const MIC_TOOLTIP    = 'Only in Chrome';
 const KBD_TOOLTIP    = 'Language Keyboard';
 
@@ -278,7 +273,7 @@ function load_menu_data(lang, nav_category) {
     const menu_dict = { 'menus' : { 'LANGUAGE' : window.GOT_LANGUAGE, 'languages' : lang_list,
                                     'S' : search, 'APP' : 'Android App', 'APP_ID' : SITE_CONFIG.appId,
                                     'P' : playlist, 'B' : 'Brightness', 'BI' : 'brightness-high-fill',
-                                    'STP' : SEARCH_TOOLTIP, 'MTP' : MIC_TOOLTIP, 'KTP' : KBD_TOOLTIP,
+                                    'STP' : SITE_CONFIG.searchTooltip, 'MTP' : MIC_TOOLTIP, 'KTP' : KBD_TOOLTIP,
                                     'categories' : CATEGORY_DICT['categories'] }
                       };
     render_card_template('page-menu-template', 'MENU_DATA', menu_dict);
@@ -690,21 +685,33 @@ function jump_to_folder(targetIndex) {
     const container = document.getElementById('PAGE_VIDEOS_LIST');
     if (!container) return;
 
-    const scrollToTarget = (behavior) => {
-        const targetEl = document.getElementById(`FOLDER_${targetIndex}`);
-        if (targetEl) {
-            targetEl.scrollIntoView({ behavior, block: 'start' });
-        }
-    };
-
-    // If targetIndex is already rendered in the current DOM window, just scroll to it
-    if (targetIndex >= state.start && targetIndex < state.end) {
-        scrollToTarget('smooth');
-        return;
+    // 1. Close the mobile on-screen keyboard immediately if the filter box is focused
+    const hadFocus = document.activeElement && document.activeElement.tagName === 'INPUT';
+    if (hadFocus) {
+        document.activeElement.blur();
     }
 
-    // Lock the scroll listener so prepend_folder_batch() doesn't hijack the position
+    const scrollToTarget = (behavior) => {
+        const targetEl = document.getElementById(`FOLDER_${targetIndex}`);
+        if (!targetEl) return;
+        const headerHeight = document.getElementById('MENU_DATA')?.offsetHeight || 70;
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 10;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior });
+    };
+
     window.IS_JUMPING_FOLDER = true;
+
+    // If targetIndex is already rendered in the current DOM window
+    if (targetIndex >= state.start && targetIndex < state.end) {
+        setTimeout(() => {
+            scrollToTarget('smooth');
+            setTimeout(() => {
+                scrollToTarget('auto');
+                window.IS_JUMPING_FOLDER = false;
+            }, 450);
+        }, hadFocus ? 150 : 0);
+        return;
+    }
 
     const windowStart = Math.max(0, targetIndex - 5);
     const windowEnd = Math.min(state.folders.length, targetIndex + FOLDER_BATCH_SIZE);
@@ -715,12 +722,16 @@ function jump_to_folder(targetIndex) {
     container.innerHTML = render_folder_slice(windowStart, windowEnd);
     update_folder_nav_buttons();
 
+    // 2. Re-align after mobile keyboard collapse animation finishes (~300-400ms)
     requestAnimationFrame(() => {
         scrollToTarget('auto');
         setTimeout(() => {
             scrollToTarget('auto');
+        }, 250);
+        setTimeout(() => {
+            scrollToTarget('auto');
             window.IS_JUMPING_FOLDER = false;
-        }, 200);
+        }, 500);
     });
 }
 
@@ -1259,7 +1270,7 @@ function add_history(context, data) {
     if (!window.indic_popstate) {
         data['context'] = context;
         const c_name = capitalize_word(data['category']);
-        let title = `${HISTORY_TITLE}: ${c_name}`;
+        let title = `${SITE_CONFIG.historyTitle}: ${c_name}`;
         const name = data['name'];
         if (name !== undefined) title += ' ' + name;
         // console.log('PUSH: ', data, window.indic_popstate);
@@ -1299,7 +1310,7 @@ function scroll_to_top() {
 }
 
 function collection_init(config) {
-    const [ lang, got_lang ] = LANG_PARAMS;
+    const [ lang, got_lang ] = SITE_CONFIG.langParams;
     window.collection_name = config.collection;
     window.default_video = config.defaultBook;
 
